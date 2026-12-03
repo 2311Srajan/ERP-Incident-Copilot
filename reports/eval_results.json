@@ -1,0 +1,74 @@
+{
+  "data": "SYNTHETIC",
+  "tickets": 60,
+  "sap_tickets": 52,
+  "out_of_scope_tickets": 8,
+  "runbook_top1_accuracy": {
+    "value": 0.558,
+    "hits": 29,
+    "n": 52,
+    "ci95": [
+      0.423,
+      0.684
+    ]
+  },
+  "module_accuracy": {
+    "value": 0.635,
+    "hits": 33,
+    "n": 52,
+    "ci95": [
+      0.499,
+      0.752
+    ]
+  },
+  "priority_accuracy": {
+    "value": 0.654,
+    "hits": 34,
+    "n": 52,
+    "ci95": [
+      0.518,
+      0.768
+    ]
+  },
+  "out_of_scope_precision": {
+    "value": 0.571,
+    "hits": 4,
+    "n": 7,
+    "ci95": [
+      0.25,
+      0.842
+    ]
+  },
+  "out_of_scope_recall": {
+    "value": 0.5,
+    "hits": 4,
+    "n": 8,
+    "ci95": [
+      0.215,
+      0.785
+    ]
+  },
+  "confidence_threshold": 0.6,
+  "accuracy_above_threshold": {
+    "value": 0.773,
+    "hits": 17,
+    "n": 22,
+    "ci95": [
+      0.566,
+      0.899
+    ]
+  },
+  "coverage_above_threshold": {
+    "value": 0.367,
+    "hits": 22,
+    "n": 60,
+    "ci95": [
+      0.256,
+      0.493
+    ]
+  },
+  "latency_ms": {
+    "p50": 0.63,
+    "p95": 1.3
+  }
+}
