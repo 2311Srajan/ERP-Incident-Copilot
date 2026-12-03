@@ -64,7 +64,7 @@ Triage latency was 0.63 ms at p50 and 1.3 ms at p95 (Python engine, on a laptop)
  weighted vote --> runbook, module, confidence                     |
    |                                                               |
    +-- priority rules --> P1 to P4                                 |
-   +-- redaction --> optional Gemini reply (runbook text only)     |
+   +-- redaction --> optional LLM agent: search, read, submit      |
    v                                                               |
  engineer: approve / edit / escalate -- approved tickets ----------+
 ```
@@ -73,7 +73,7 @@ The engine exists twice: in Python for the API, and in TypeScript so that the de
 
 | Folder | Contents |
 |---|---|
-| `engine/` | Python engine (standard library only) |
+| `engine/` | Python search engine and LLM agent |
 | `api/` | FastAPI service |
 | `web/` | TypeScript dashboard, built into `docs/` for GitHub Pages |
 | `data/` | Runbooks, tickets and the shared engine config |
@@ -115,7 +115,24 @@ cd web && npm test
 | `GET /api/runbooks` | List the runbooks |
 | `GET /health` | Health check |
 
-**Optional Gemini replies.** Set `GEMINI_API_KEY` for the API, or enter a key in the dashboard, where it stays in memory. Without a key, replies come from the runbook.
+## Optional LLM agent
+
+Word matching struggles when users describe a problem in new words. The agent (Gemini tool calling) is there for those tickets. It can:
+
+1. `search_incidents`: look up past tickets, after restating the problem in SAP terms.
+2. `read_runbook`: check that a runbook fits.
+3. `submit_triage`: suggest the runbook, priority and reply.
+
+Guardrails:
+
+- It only gets redacted ticket text, and its tools cannot change anything.
+- It cannot submit a runbook it has not read.
+- If it disagrees with the search engine, one-click approval is switched off. It can add a review, never remove one.
+- If it fails, the search engine's result stands.
+
+Set `GEMINI_API_KEY` for the API and send `"use_llm": true`, or enter a key in the dashboard, where it stays in memory. Everything else works without a key.
+
+**Not evaluated yet.** The agent is tested with a scripted model only. `python scripts/eval_agent.py` compares it with the search engine on a second held-out set, written after the agent was committed.
 
 ## Limitations
 
@@ -125,11 +142,7 @@ cd web && npm test
 - Confidence is a score, not a calibrated probability.
 - Redaction is rule-based. It catches emails, phone numbers and common ways of writing names and user IDs, but can miss a name with no cue such as "my name is".
 - The API has no login. Do not expose it publicly.
-- The Gemini call is tested with a stand-in, not against the live service.
-
-## Next step
-
-Replace word matching with embeddings or an LLM classifier, and measure it on a **new** held-out set, because this one has now been seen.
+- The LLM agent has not been run against the live Gemini service yet.
 
 ## Licence
 

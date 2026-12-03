@@ -28,6 +28,38 @@ def rate(hits, n):
     return {"value": round(hits / n, 3) if n else None, "hits": hits, "n": n, "ci95": interval(hits, n)}
 
 
+def row(ticket, result):
+    return {"id": ticket["id"], "expected": ticket["runbook"], "expected_module": ticket["module"],
+            "expected_priority": ticket["priority"],
+            "predicted": OOS if result["out_of_scope"] else result["runbook_id"],
+            "module": result["module"], "priority": result["priority"], "confidence": result["confidence"],
+            "needs_review": result["needs_review"]}
+
+
+def score(rows):
+    sap = [r for r in rows if r["expected"] != OOS]
+    flagged = [r for r in rows if r["predicted"] == OOS]
+    caught = sum(r["expected"] == OOS for r in flagged)
+    confident = [r for r in rows if not r["needs_review"]]
+    return {
+        "runbook_top1_accuracy": rate(sum(r["predicted"] == r["expected"] for r in sap), len(sap)),
+        "module_accuracy": rate(sum(r["module"] == r["expected_module"] for r in sap), len(sap)),
+        "priority_accuracy": rate(sum(r["priority"] == r["expected_priority"] for r in sap), len(sap)),
+        "out_of_scope_precision": rate(caught, len(flagged)),
+        "out_of_scope_recall": rate(caught, len(rows) - len(sap)),
+        "accuracy_above_threshold": rate(sum(r["predicted"] == r["expected"] for r in confident), len(confident)),
+        "coverage_above_threshold": rate(len(confident), len(rows)),
+    }
+
+
+def print_table(metrics):
+    print(f"{'Metric':<28}{'Value':>8}{'Count':>10}   95% interval")
+    for name, m in metrics.items():
+        if m["n"]:
+            count = f"{m['hits']}/{m['n']}"
+            print(f"{name:<28}{m['value']:>8.1%}{count:>10}   {m['ci95'][0]:.1%} to {m['ci95'][1]:.1%}")
+
+
 def main():
     engine = load_engine()
     tickets = json.loads((ROOT / "data/tickets_eval.json").read_text(encoding="utf-8"))
@@ -35,28 +67,17 @@ def main():
     for t in tickets:
         for _ in range(LATENCY_REPEATS):
             start = time.perf_counter()
-            r = engine.triage(t["text"])
+            result = engine.triage(t["text"])
             latencies.append((time.perf_counter() - start) * 1000)
-        rows.append({"id": t["id"], "expected": t["runbook"], "expected_module": t["module"],
-                     "expected_priority": t["priority"], "predicted": OOS if r["out_of_scope"] else r["runbook_id"],
-                     "module": r["module"], "priority": r["priority"], "confidence": r["confidence"],
-                     "needs_review": r["needs_review"]})
+        rows.append(row(t, result))
 
-    sap = [r for r in rows if r["expected"] != OOS]
-    flagged = [r for r in rows if r["predicted"] == OOS]
-    caught = sum(r["expected"] == OOS for r in flagged)
-    confident = [r for r in rows if not r["needs_review"]]
+    metrics = score(rows)
+    out_of_scope = sum(t["runbook"] == OOS for t in tickets)
     results = {
         "data": "SYNTHETIC",
-        "tickets": len(rows), "sap_tickets": len(sap), "out_of_scope_tickets": len(rows) - len(sap),
-        "runbook_top1_accuracy": rate(sum(r["predicted"] == r["expected"] for r in sap), len(sap)),
-        "module_accuracy": rate(sum(r["module"] == r["expected_module"] for r in sap), len(sap)),
-        "priority_accuracy": rate(sum(r["priority"] == r["expected_priority"] for r in sap), len(sap)),
-        "out_of_scope_precision": rate(caught, len(flagged)),
-        "out_of_scope_recall": rate(caught, len(rows) - len(sap)),
+        "tickets": len(rows), "sap_tickets": len(rows) - out_of_scope, "out_of_scope_tickets": out_of_scope,
+        **metrics,
         "confidence_threshold": engine.config["threshold"],
-        "accuracy_above_threshold": rate(sum(r["predicted"] == r["expected"] for r in confident), len(confident)),
-        "coverage_above_threshold": rate(len(confident), len(rows)),
         "latency_ms": {"p50": round(statistics.median(latencies), 2),
                        "p95": round(statistics.quantiles(latencies, n=20)[18], 2)},
     }
@@ -64,12 +85,9 @@ def main():
     (ROOT / "reports/eval_results.json").write_text(json.dumps(results, indent=2) + "\n")
     (ROOT / "reports/eval_predictions.json").write_text(json.dumps(rows, indent=1) + "\n")
 
-    print(f"Held-out evaluation on {len(rows)} SYNTHETIC tickets ({len(sap)} SAP, {len(rows) - len(sap)} out of scope)\n")
-    print(f"{'Metric':<28}{'Value':>8}{'Count':>10}   95% interval")
-    for name, m in results.items():
-        if isinstance(m, dict) and "hits" in m:
-            count = f"{m['hits']}/{m['n']}"
-            print(f"{name:<28}{m['value']:>8.1%}{count:>10}   {m['ci95'][0]:.1%} to {m['ci95'][1]:.1%}")
+    print(f"Held-out evaluation on {len(rows)} SYNTHETIC tickets ({len(rows) - out_of_scope} SAP, "
+          f"{out_of_scope} out of scope)\n")
+    print_table(metrics)
     print(f"\nthreshold {results['confidence_threshold']}   latency p50 {results['latency_ms']['p50']} ms, "
           f"p95 {results['latency_ms']['p95']} ms")
 

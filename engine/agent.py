@@ -4,19 +4,23 @@ The agent sees redacted text only, its tools are read-only, and an engineer stil
 """
 import json
 import os
+import ssl
 import urllib.request
+
+import certifi
 
 from .triage import DATA, OOS
 
 SPEC = json.loads((DATA / "agent.json").read_text(encoding="utf-8"))
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{SPEC['model']}:generateContent"
+TLS = ssl.create_default_context(cafile=certifi.where())  # python.org builds on macOS ship no certificates
 
 
 def call_gemini(body):
     """One model turn. Raises OSError when the request fails."""
     request = urllib.request.Request(URL, data=json.dumps(body).encode(), headers={
         "Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "")})
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with urllib.request.urlopen(request, timeout=60, context=TLS) as response:
         candidates = json.load(response).get("candidates") or [{}]
     return candidates[0].get("content", {})
 
