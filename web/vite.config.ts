@@ -1,9 +1,16 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+const isVercel = process.env.VERCEL === "1";
+
 export default defineConfig({
-  base: "/ERP-Incident-Copilot/",
+  // Keep GitHub Pages project URLs while using root-relative assets on Vercel.
+  base: isVercel ? "/" : "/ERP-Incident-Copilot/",
   plugins: [react()],
   server: { fs: { allow: [".."] } },
-  build: { outDir: "../docs", emptyOutDir: true },
+  // Vercel expects dist; GitHub Pages continues to publish docs.
+  build: {
+    outDir: isVercel ? "dist" : "../docs",
+    emptyOutDir: true,
+  },
 });
