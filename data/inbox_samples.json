@@ -1,0 +1,12 @@
+[
+ {"id":"T-01","from":"Purchasing","text":"PO 4500012345 stuck in approval, vendor is asking for confirmation"},
+ {"id":"T-02","from":"Accounts payable","text":"IDoc status 51 for invoice, please check"},
+ {"id":"T-03","from":"Shop floor","text":"MIGO me stock deficit aa raha hai, material issue nahi ho raha"},
+ {"id":"T-04","from":"Sales","text":"User locked, SU01. Please call me on 98765 43210 or mail asha.demo@example.com"},
+ {"id":"T-05","from":"Finance","text":"Month end blocked: cannot post journal entries, posting period is not open"},
+ {"id":"T-06","from":"Front office","text":"My laptop screen is broken, need a replacement"},
+ {"id":"T-07","from":"Logistics","text":"Sales order on credit hold, truck is waiting at the gate"},
+ {"id":"T-08","from":"Operations","text":"Something is wrong with the report numbers since yesterday"},
+ {"id":"T-09","from":"HR","text":"Payroll run failed for all employees, salary date is tomorrow"},
+ {"id":"T-10","from":"Planning","text":"MRP did not create planned orders for one material, no rush"}
+]

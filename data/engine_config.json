@@ -1,0 +1,45 @@
+{
+ "weights": {"unigram": 1.0, "bigram": 0.6, "strong": 2.0},
+ "k": 7,
+ "strength_ref": 0.45,
+ "threshold": 0.6,
+ "stopwords": ["a","an","the","is","are","was","were","be","been","to","of","in","on","for","and","or","it","its","this","that","with","at","by","as","i","we","my","our","you","your","me","us","they","please","pls","plz","hi","hello","team","dear","sir","madam","kindly","thanks","thank","regards","have","has","had","do","does","did","can","could","will","would","am","from","when","while","but","so","if","then","there","again","also","hai","ho","ka","ki","ke","ko","se","kya","aa","raha","rahi","rahe","gaya","gayi","hua","hui","wala","wali","mein","bhi","toh","ye","yeh","wo","woh","par","pe","kar","karo","karna","kuch","bol","sap"],
+ "synonyms": {
+  "purchase order":"po", "goods receipt":"gr", "goods issue":"gi", "grn":"gr", "supplier":"vendor", "suppliers":"vendor", "vendors":"vendor",
+  "general ledger":"gl", "ledger":"gl", "cost centre":"cost center", "costcenter":"cost center", "transfer order":"transferorder", "warehouse task":"transferorder",
+  "production order":"prodorder", "manufacturing order":"prodorder", "process order":"prodorder", "sales order":"salesorder",
+  "wi fi":"wifi", "log on":"login", "logon":"login", "log in":"login", "sign in":"login", "signin":"login",
+  "approval":"release", "approve":"release", "approved":"release", "approver":"release", "released":"release", "manzoori":"release",
+  "authorisation":"authorization", "authorized":"authorization", "authorised":"authorization", "permission":"authorization", "access":"authorization", "rights":"authorization",
+  "stuck":"stuck", "atka":"stuck", "atki":"stuck", "atak":"stuck", "fasa":"stuck", "phasa":"stuck", "ruk":"stuck", "ruka":"stuck", "hanging":"stuck",
+  "nahi":"not", "nahin":"not", "nai":"not", "cannot":"not", "cant":"not", "can t":"not", "unable":"not", "doesn t":"not", "didn t":"not", "won t":"not", "isn t":"not",
+  "band":"closed", "kam":"shortage", "kami":"shortage", "deficit":"shortage", "insufficient":"shortage", "short":"shortage", "maal":"stock", "saman":"stock", "inventory":"stock", "godown":"warehouse",
+  "bhool":"forgot", "forgotten":"forgot", "paisa":"payment", "paise":"payment", "bhugtan":"payment", "tankhwah":"salary", "wages":"salary", "salaries":"salary",
+  "mahina":"month", "mahine":"month", "naya":"new", "nayi":"new", "dheere":"slow", "dheema":"slow", "sluggish":"slow", "freeze":"hang", "freezing":"hang", "frozen":"hang", "hangs":"hang",
+  "rate difference":"price variance", "daam":"price", "keemat":"price", "pricing":"price", "udhaar":"credit", "grahak":"customer", "client":"customer",
+  "bill":"invoice", "billing document":"billing invoice", "chalan":"delivery", "dispatch":"delivery", "shipment":"delivery", "ship":"delivery",
+  "dollar":"currency", "dollars":"currency", "usd":"currency", "euro":"currency", "eur":"currency", "gbp":"currency", "forex":"exchange currency",
+  "blocked":"block", "on hold":"block", "locked":"lock", "unlock":"lock", "unblock":"block", "cancelled":"fail", "canceled":"fail", "failed":"fail", "fails":"fail", "failure":"fail",
+  "batch job":"background job", "chhutti":"leave", "chutti":"leave", "computer":"laptop", "pc":"laptop", "access card":"badge", "id card":"badge"
+ },
+ "message_classes": ["m7","f5","sg"],
+ "extra_tcodes": ["ME21N","ME22N","ME51N","VA01","VF01","FB01","MM01","MM02","MD01","SE38","SM04"],
+ "oos_terms": ["laptop","wifi","internet","vpn","outlook","teams","zoom","mouse","keyboard","monitor","headset","projector","charger","battery","webcam","leave","holiday","cab","parking","canteen","cafeteria","badge","desk","chair","adobe","browser","phone"],
+ "priority_rules": [
+  {"priority":"P1","reason":"Production system down","pattern":"\\b(production|prod|system|server|sap|erp) (is |completely |fully |totally )*(down|not available|unavailable|crashed)\\b"},
+  {"priority":"P1","reason":"Many users affected","pattern":"\\b(all|many|multiple|several|hundreds of) (the )?(users|people|employees|plants|sites)\\b|\\b(everyone|everybody|nobody|no one|whole company|entire company|whole plant|entire plant|sabka|sabhi|sab log|pura plant|poora plant)\\b"},
+  {"priority":"P1","reason":"Month-end or payroll blocked","pattern":"(?=.*\\b(month[- ]?end|year[- ]?end|quarter[- ]?end|payroll run|salary run)\\b)(?=.*\\b(blocked|stuck|fail|failed|failing|stopped|cannot|can't|unable|ruk|ruka|atka|cancelled)\\b)"},
+  {"priority":"P2","reason":"Urgent or business waiting","pattern":"(?<!not )\\b(urgent|urgently|asap|immediately|critical|jaldi|turant|truck (is )?waiting|customer (is )?waiting|line (is )?stopped)\\b"},
+  {"priority":"P4","reason":"Question or no urgency","pattern":"\\b(how (do|can|to)|no rush|not urgent|no hurry|whenever|just (asking|checking|want to know)|fyi|kaise)\\b"}
+ ],
+ "redaction": [
+  {"label":"EMAIL","pattern":"[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}","ignore_case":true,"replace":"[EMAIL]"},
+  {"label":"PHONE","pattern":"(^|[^a-z0-9])\\+\\d{1,3}[ -]?\\(?\\d{2,5}\\)?(?:[ -]?\\d{2,5}){1,3}(?!\\d)","ignore_case":true,"replace":"$1[PHONE]"},
+  {"label":"PHONE","pattern":"(\\b(?:call|phone|mobile|mob|cell|contact|whatsapp|tel)\\b[^0-9\\n]{0,20})\\(?0?\\d{2,5}\\)?(?:[ -]?\\d{2,5}){1,3}(?!\\d)","ignore_case":true,"replace":"$1[PHONE]"},
+  {"label":"PHONE","pattern":"(^|[^a-z0-9])(?:0|91[ -]?)?[6-9]\\d{4}[ -]?\\d{5}(?!\\d)","ignore_case":true,"replace":"$1[PHONE]"},
+  {"label":"USER","pattern":"(\\b(?:user ?id|user ?name|login id|employee id|emp id|personnel number|employee|userid)\\b[ :=#-]*(?:is )?)(?=[a-z_.]*\\d)[a-z0-9_.]{3,}","ignore_case":true,"replace":"$1[USER]"},
+  {"label":"USER","pattern":"(\\b(?:[Uu]ser|USER)(?: ?(?:[Ii][Dd]|[Nn]ame))?[ :=#-]+(?:is )?)(?!ID\\b|SAP\\b|SU01\\b|SU53\\b|NOT\\b|IS\\b|LOCKED\\b)[A-Z][A-Z0-9_.]{2,}\\b","ignore_case":false,"replace":"$1[USER]"},
+  {"label":"USER","pattern":"\\b[UEICDS]\\d{5,8}\\b","ignore_case":false,"replace":"[USER]"},
+  {"label":"NAME","pattern":"(\\b(?:[Mm]y name is|[Tt]his is|[Mm]r\\.?|[Mm]rs\\.?|[Mm]s\\.?|[Dd]r\\.?|[Rr]egards,?|[Tt]hanks,|[Tt]hank you,|[Mm]era naam|[Cc]ontact|[Uu]ser|[Ee]mployee|[Cc]olleague|[Mm]anager|[Aa]pprover)\\s+)(?!SAP\\b|The\\b|Team\\b|PO\\b|Please\\b|Urgent\\b)[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?\\b","ignore_case":false,"replace":"$1[NAME]"}
+ ]
+}
