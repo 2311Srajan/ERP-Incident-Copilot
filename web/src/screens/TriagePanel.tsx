@@ -210,7 +210,8 @@ function AgentPanel({ redacted, answer, busy, ask }: AgentProps) {
     <details>
       <summary>Ask the AI agent (optional)</summary>
       <p className="muted">
-        The agent searches past incidents, reads a runbook and suggests a triage. It needs your own Gemini API key, which
+        Experimental: its accuracy has not been measured yet. The agent searches past incidents, reads a runbook and
+        suggests a triage. It needs your own Gemini API key, which
         stays in this tab. Gemini receives the runbooks, similar past tickets and this redacted text:
       </p>
       <blockquote>{redacted}</blockquote>
