@@ -63,6 +63,7 @@ code { font: 13px ui-monospace, monospace; background: var(--accent-soft); paddi
 .similar li { padding: 8px 0; border-top: 1px solid var(--line); }
 .similar span { display: block; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.trace { margin-top: 12px; }
 .decided { font-weight: 600; }
 details summary { cursor: pointer; }
 details[open] > summary { margin-bottom: 10px; }

@@ -82,7 +82,7 @@ export function Inbox({ engine, tickets, decisions, selectedId, onSelect, onAdd,
         ticket={ticket}
         result={result}
         decision={decision}
-        onDecide={(action, label) => onDecide(ticket, result, action, label)}
+        onDecide={(action, label, final) => onDecide(ticket, final, action, label)}
       />
     </div>
   );

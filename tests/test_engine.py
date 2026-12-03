@@ -5,7 +5,6 @@ import pytest
 
 from engine import load_engine
 from engine.index import edit_distance
-from engine.llm import build_prompt, draft_with_gemini
 from engine.priority import assign_priority
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -68,17 +67,6 @@ def test_redaction_removes_personal_data(engine, secret, text):
 def test_redaction_keeps_sap_references(engine):
     text = "PO 4500012345 MIGO M7 021 material MAT12345, user locked in SU01"
     assert engine.redact(text) == text
-
-
-def test_llm_prompt_has_no_personal_data(engine):
-    text = engine.redact("PO stuck, call 9876543210 or mail a.b@example.com")
-    prompt = build_prompt(text, engine.runbooks["RB-MM-01"])
-    assert "9876543210" not in prompt and "a.b@example.com" not in prompt
-
-
-def test_no_key_means_no_llm_call(engine, monkeypatch):
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    assert draft_with_gemini("text", engine.runbooks["RB-MM-01"]) is None
 
 
 # Priority

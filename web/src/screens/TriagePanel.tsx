@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { type AgentAnswer, gemini, merge, runAgent } from "../engine/agent";
 import { type Engine, OOS } from "../engine/triage";
 import type { Triage } from "../engine/types";
-import { draftWithGemini } from "../gemini";
 import type { Action, Decision } from "../store";
 import type { InboxTicket } from "./Inbox";
 
@@ -13,21 +13,36 @@ interface Props {
   ticket: InboxTicket;
   result: Triage;
   decision: Decision | undefined;
-  onDecide: (action: Action, label: string | null) => void;
+  onDecide: (action: Action, label: string | null, result: Triage) => void;
 }
 
 const percent = (n: number) => `${Math.round(n * 100)}%`;
 
-export function TriagePanel({ engine, ticket, result, decision, onDecide }: Props) {
-  const suggested = result.outOfScope ? OOS : (result.runbook?.id ?? null);
-  const [label, setLabel] = useState(suggested);
-  const [reply, setReply] = useState(result.draftReply);
+export function TriagePanel({ engine, ticket, result: base, decision, onDecide }: Props) {
+  const [answer, setAnswer] = useState<AgentAnswer | null>(null);
+  const [busy, setBusy] = useState(false);
+  const result = answer ? merge(engine, base, answer) : base;
+  const [label, setLabel] = useState(base.outOfScope ? OOS : (base.runbook?.id ?? null));
+  const [reply, setReply] = useState(base.draftReply);
   const [editing, setEditing] = useState(false);
   const runbook = engine.runbooks.get(label ?? "");
 
   function changeLabel(next: string) {
     setLabel(next || null);
     setReply(engine.replyFor(next || null));
+  }
+
+  async function askAgent(key: string) {
+    setBusy(true);
+    try {
+      const next = await runAgent(engine, ticket.text, gemini(key));
+      if (!next) throw new Error("The agent did not reach an answer");
+      setAnswer(next);
+      setLabel(next.label);
+      setReply(next.reply);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -59,8 +74,11 @@ export function TriagePanel({ engine, ticket, result, decision, onDecide }: Prop
 
       {result.needsReview && !decision && (
         <p className="review">
-          <strong>⚠ Needs human review.</strong> Confidence is below {percent(engine.config.threshold)}, so one-click
-          approval is off. Check the runbook, then edit and approve, or escalate.
+          <strong>⚠ Needs human review.</strong>{" "}
+          {base.needsReview
+            ? `Confidence is below ${percent(engine.config.threshold)}`
+            : "The agent and the search engine disagree"}
+          , so one-click approval is off. Check the runbook, then edit and approve, or escalate.
         </p>
       )}
 
@@ -140,63 +158,83 @@ export function TriagePanel({ engine, ticket, result, decision, onDecide }: Prop
           ) : (
             <div className="actions">
               {editing ? (
-                <button className="primary" disabled={!label} onClick={() => onDecide("edited", label)}>
+                <button className="primary" disabled={!label || busy} onClick={() => onDecide("edited", label, result)}>
                   Approve edited version
                 </button>
               ) : (
                 <>
-                  <button className="primary" disabled={result.needsReview} onClick={() => onDecide("approved", label)}>
+                  <button
+                    className="primary"
+                    disabled={result.needsReview || busy}
+                    onClick={() => onDecide("approved", label, result)}
+                  >
                     {result.outOfScope ? "Approve routing" : "Approve"}
                   </button>
                   <button onClick={() => setEditing(true)}>Edit</button>
                 </>
               )}
-              <button onClick={() => onDecide("escalated", label)}>Escalate to L2</button>
+              <button disabled={busy} onClick={() => onDecide("escalated", label, result)}>
+                Escalate to L2
+              </button>
             </div>
           )}
-          {runbook && !decision && (
-            <GeminiDraft
-              redacted={engine.redact(ticket.text)}
-              draft={async (key) => {
-                setReply(await draftWithGemini(key, engine.redact(ticket.text), runbook));
-                setEditing(true);
-              }}
-            />
-          )}
+          {!decision && <AgentPanel redacted={engine.redact(ticket.text)} answer={answer} busy={busy} ask={askAgent} />}
         </div>
       </div>
     </section>
   );
 }
 
-function GeminiDraft({ redacted, draft }: { redacted: string; draft: (key: string) => Promise<void> }) {
+interface AgentProps {
+  redacted: string;
+  answer: AgentAnswer | null;
+  busy: boolean;
+  ask: (key: string) => Promise<void>;
+}
+
+function AgentPanel({ redacted, answer, busy, ask }: AgentProps) {
   const [key, setKey] = useState(geminiKey);
-  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
 
   async function run() {
     geminiKey = key;
-    setStatus("Drafting…");
+    setError("");
     try {
-      await draft(key);
-      setStatus("Draft ready. Check it before you approve.");
-    } catch (error) {
-      setStatus(`${error instanceof Error ? error.message : "Request failed"}. The standard reply still works.`);
+      await ask(key);
+    } catch (e) {
+      setError(`${e instanceof Error ? e.message : "Request failed"}. The search result still stands.`);
     }
   }
 
   return (
     <details>
-      <summary>Draft with Gemini (optional)</summary>
+      <summary>Ask the AI agent (optional)</summary>
+      <p className="muted">
+        The agent searches past incidents, reads a runbook and suggests a triage. It needs your own Gemini API key, which
+        stays in this tab. Gemini receives the runbooks, similar past tickets and this redacted text:
+      </p>
+      <blockquote>{redacted}</blockquote>
       <label>
         Gemini API key
         <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} />
       </label>
-      <p className="muted">The key stays in this tab. Only the runbook and this redacted text are sent:</p>
-      <blockquote>{redacted}</blockquote>
-      <button disabled={!key || status === "Drafting…"} onClick={run}>
-        Draft reply
+      <button disabled={!key || busy} onClick={run}>
+        {busy ? "Agent is working…" : "Run agent"}
       </button>
-      <p role="status">{status}</p>
+      <div role="status">
+        {error && <p>{error}</p>}
+        {answer && (
+          <>
+            <ol className="trace">
+              {answer.steps.map((s, i) => (
+                <li key={i}>{s}</li>
+              ))}
+              <li>Submitted for approval</li>
+            </ol>
+            <p>{answer.reason}</p>
+          </>
+        )}
+      </div>
     </details>
   );
 }

@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from engine import load_engine
-from engine.llm import draft_with_gemini
+from engine.agent import merge, run_agent
 from engine.triage import OOS
 
 
@@ -37,6 +37,10 @@ def create_app(feedback_path=None):
             engine.learn(e["id"], e["text"], e["runbook_id"], e["priority"])
     count = len(entries)
 
+    def search(query):
+        with lock:
+            return engine.triage(query)["similar"]
+
     @app.get("/health")
     def health():
         return {"status": "ok", "tickets_indexed": len(engine.tickets)}
@@ -49,13 +53,16 @@ def create_app(feedback_path=None):
     def triage(request: TriageRequest):
         with lock:
             result = engine.triage(request.text)
-        runbook = engine.runbooks.get(result["runbook_id"])
-        draft = None
-        if request.use_llm and runbook:
-            draft = draft_with_gemini(engine.redact(request.text), runbook)
-        if draft:
-            result["draft_reply"] = draft
-        return {**result, "runbook": runbook, "reply_source": "gemini" if draft else "template"}
+        answer = None
+        if request.use_llm and os.environ.get("GEMINI_API_KEY"):
+            try:
+                answer = run_agent(engine, request.text, search=search)
+            except (OSError, ValueError):
+                pass  # The search engine's result still stands.
+        if answer:
+            result = merge(engine, result, answer)
+        return {**result, "runbook": engine.runbooks.get(result["runbook_id"]),
+                "agent": {"reason": answer["reason"], "steps": answer["steps"]} if answer else None}
 
     @app.post("/api/feedback")
     def feedback(request: FeedbackRequest):

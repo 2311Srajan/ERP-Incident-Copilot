@@ -25,22 +25,32 @@ def test_runbooks(client):
     assert len(client.get("/api/runbooks").json()) == 26
 
 
-def test_triage_returns_runbook_and_template_reply(client):
+def test_triage_works_without_the_agent(client):
     body = client.post("/api/triage", json={"text": CLEAR}).json()
     assert body["runbook"]["id"] == "RB-INT-01"
-    assert body["reply_source"] == "template"
+    assert body["agent"] is None
 
 
 def test_triage_rejects_empty_text(client):
     assert client.post("/api/triage", json={"text": ""}).status_code == 422
 
 
-def test_llm_receives_redacted_text_only(client, monkeypatch):
-    seen = []
-    monkeypatch.setattr("api.main.draft_with_gemini", lambda text, runbook: seen.append(text) or "Drafted")
-    body = client.post("/api/triage", json={"text": CLEAR + " mail a.b@example.com", "use_llm": True}).json()
-    assert body["reply_source"] == "gemini" and body["draft_reply"] == "Drafted"
-    assert "a.b@example.com" not in seen[0]
+def test_agent_answer_is_used(client, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    answer = {"label": "RB-MM-01", "priority": "P2", "reason": "why", "reply": "Drafted", "steps": []}
+    monkeypatch.setattr("api.main.run_agent", lambda *args, **kwargs: answer)
+    body = client.post("/api/triage", json={"text": CLEAR, "use_llm": True}).json()
+    assert body["runbook"]["id"] == "RB-MM-01" and body["draft_reply"] == "Drafted"
+    assert body["needs_review"], "the agent and the search engine disagree"
+
+
+def test_agent_failure_falls_back_to_search_result(client, monkeypatch):
+    def fail(*args, **kwargs):
+        raise OSError("network")
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setattr("api.main.run_agent", fail)
+    body = client.post("/api/triage", json={"text": CLEAR, "use_llm": True}).json()
+    assert body["runbook"]["id"] == "RB-INT-01" and body["agent"] is None
 
 
 def test_approve_is_refused_below_threshold(client):
