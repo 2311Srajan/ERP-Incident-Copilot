@@ -49,6 +49,41 @@ Triage latency was 0.63 ms at p50 and 1.3 ms at p95 (Python engine, on a laptop)
 
 **How the test was kept fair.** The engine and threshold were committed before the held-out tickets were written (see the git history), and nothing was tuned after the first run. The same author, working with an AI assistant, wrote both sets, so real tickets could be harder.
 
+## Document intake: PDF and scanned tickets (OCR)
+
+Tickets often arrive as a PDF form or a phone photo of a printout. `POST /api/triage/document` takes a PDF, PNG or JPG:
+
+1. A PDF with a text layer is read directly (pypdf).
+2. A scanned PDF or an image goes through Tesseract OCR after greyscale, auto-contrast and binarisation.
+3. The form's fields (Ticket ID, Reported by, Department, Date, Description) are extracted, and only the description goes to triage.
+4. If the mean OCR word confidence is below 0.80, one-click approval is switched off.
+
+**How it was tested.** `scripts/make_documents.py` renders each held-out ticket three ways: a digital PDF, a "photocopy" (150 dpi, slight rotation, blur, speckle noise, JPEG quality 55) and the same scan saved as an image-only PDF. `scripts/eval_ocr.py` measures character and word error rate (CER, WER) of the description, exact Ticket ID reads, and whether triage on the document picks the same runbook as triage on the clean text.
+
+Results on the **second held-out set** (`--set 2`, 60 tickets that were not looked at while the OCR code was written):
+
+| Format | CER | WER | Ticket ID exact | Same runbook as clean text | Extraction p50 / p95 |
+|---|---|---|---|---|---|
+| Digital PDF | 0.00% | 0.00% | 60/60 | 60/60 | 2 ms / 4 ms |
+| Scanned JPG | 1.00% | 7.85% | 58/60 | 60/60 | 462 ms / 575 ms |
+| Scanned PDF | 1.12% | 9.37% | 58/60 | 59/60 | 453 ms / 591 ms |
+
+**What went wrong first, and the fixes** (found by reading the outputs on set 1):
+
+- Scanned PDFs were re-rendered at 300 dpi, which upscaled 150 dpi pixels and added noise: CER was **56.9%**. OCR now runs on the embedded page image at its own resolution: **0.81%**.
+- A stray mark before a label (`‘Department:`) merged two fields. Labels now allow leading punctuation.
+- OCR misread labels and IDs (`Ticket 1D:`, `Ticket {D:-EVAL-24`, `EVAL-Ot`). Labels are matched with a small edit distance, and only the number in the ID is repaired (O→0, t→1...). Ticket ID reads went from 86.7% to 100% on set 1.
+- That ID repair first assumed IDs look like `EVAL-07`. On set 2 (`EVAL2-01`) it read **0%** correctly. The repair now keeps whatever prefix was read and fixes only the part after the last separator. The set 2 ID figures above are after that fix; CER, WER and runbook agreement were not changed by it.
+
+The one set 2 disagreement: OCR read "party" as "patty", and the runbook changed. Word-level errors in key nouns matter more than the overall CER suggests. Documents are synthetic and generated, so real phone photos (shadows, perspective, handwriting) will be harder.
+
+```bash
+python scripts/make_documents.py && python scripts/eval_ocr.py
+python scripts/make_documents.py --set 2 && python scripts/eval_ocr.py --set 2
+curl -F "file=@data/documents/EVAL-01_scan.jpg" http://localhost:8000/api/triage/document
+```
+Needs the `tesseract` and `pdftoppm` (poppler) binaries; the Docker image installs both.
+
 ## How it works
 
 ```
@@ -112,6 +147,7 @@ cd web && npm test
 |---|---|
 | `POST /api/triage` | Triage a ticket: `{"text": "...", "use_llm": false}` |
 | `POST /api/feedback` | Record a decision: `{"text": "...", "action": "approve"}`, or `edit` or `escalate` |
+| `POST /api/triage/document` | Triage a PDF, PNG or JPG ticket (multipart `file`), with OCR for scans |
 | `GET /api/runbooks` | List the runbooks |
 | `GET /health` | Health check |
 

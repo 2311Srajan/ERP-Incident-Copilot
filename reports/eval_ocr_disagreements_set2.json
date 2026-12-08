@@ -1,0 +1,10 @@
+[
+ {
+  "format": "scanned_pdf",
+  "id": "EVAL2-10",
+  "truth": "jis party se hum hamesha kharidte the uska code ab kaam nahi karta order me",
+  "extracted": "jis patty se hum hamesha kharidte the uska code ab kaam nahi karta order me",
+  "clean_prediction": "RB-PP-01",
+  "document_prediction": "RB-FI-01"
+ }
+]

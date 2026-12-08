@@ -1,0 +1,344 @@
+{
+  "data": "SYNTHETIC",
+  "tickets": 60,
+  "clean_text": {
+    "runbook_top1_accuracy": {
+      "value": 0.615,
+      "hits": 32,
+      "n": 52,
+      "ci95": [
+        0.48,
+        0.735
+      ]
+    },
+    "module_accuracy": {
+      "value": 0.692,
+      "hits": 36,
+      "n": 52,
+      "ci95": [
+        0.557,
+        0.801
+      ]
+    },
+    "priority_accuracy": {
+      "value": 0.75,
+      "hits": 39,
+      "n": 52,
+      "ci95": [
+        0.618,
+        0.848
+      ]
+    },
+    "out_of_scope_precision": {
+      "value": 0.667,
+      "hits": 2,
+      "n": 3,
+      "ci95": [
+        0.208,
+        0.939
+      ]
+    },
+    "out_of_scope_recall": {
+      "value": 0.25,
+      "hits": 2,
+      "n": 8,
+      "ci95": [
+        0.071,
+        0.591
+      ]
+    },
+    "accuracy_above_threshold": {
+      "value": 0.9,
+      "hits": 18,
+      "n": 20,
+      "ci95": [
+        0.699,
+        0.972
+      ]
+    },
+    "coverage_above_threshold": {
+      "value": 0.333,
+      "hits": 20,
+      "n": 60,
+      "ci95": [
+        0.227,
+        0.459
+      ]
+    }
+  },
+  "formats": {
+    "digital_pdf": {
+      "method": "pdf_text_layer",
+      "cer": 0.0,
+      "wer": 0.0,
+      "ticket_id_exact": {
+        "value": 1.0,
+        "hits": 60,
+        "n": 60,
+        "ci95": [
+          0.94,
+          1.0
+        ]
+      },
+      "same_runbook_as_clean_text": {
+        "value": 1.0,
+        "hits": 60,
+        "n": 60,
+        "ci95": [
+          0.94,
+          1.0
+        ]
+      },
+      "mean_ocr_confidence": null,
+      "extraction_latency_ms": {
+        "p50": 2.0,
+        "p95": 4.3
+      },
+      "runbook_top1_accuracy": {
+        "value": 0.615,
+        "hits": 32,
+        "n": 52,
+        "ci95": [
+          0.48,
+          0.735
+        ]
+      },
+      "module_accuracy": {
+        "value": 0.692,
+        "hits": 36,
+        "n": 52,
+        "ci95": [
+          0.557,
+          0.801
+        ]
+      },
+      "priority_accuracy": {
+        "value": 0.75,
+        "hits": 39,
+        "n": 52,
+        "ci95": [
+          0.618,
+          0.848
+        ]
+      },
+      "out_of_scope_precision": {
+        "value": 0.667,
+        "hits": 2,
+        "n": 3,
+        "ci95": [
+          0.208,
+          0.939
+        ]
+      },
+      "out_of_scope_recall": {
+        "value": 0.25,
+        "hits": 2,
+        "n": 8,
+        "ci95": [
+          0.071,
+          0.591
+        ]
+      },
+      "accuracy_above_threshold": {
+        "value": 0.9,
+        "hits": 18,
+        "n": 20,
+        "ci95": [
+          0.699,
+          0.972
+        ]
+      },
+      "coverage_above_threshold": {
+        "value": 0.333,
+        "hits": 20,
+        "n": 60,
+        "ci95": [
+          0.227,
+          0.459
+        ]
+      }
+    },
+    "scanned_image": {
+      "method": "image_ocr",
+      "cer": 0.01,
+      "wer": 0.0785,
+      "ticket_id_exact": {
+        "value": 0.967,
+        "hits": 58,
+        "n": 60,
+        "ci95": [
+          0.886,
+          0.991
+        ]
+      },
+      "same_runbook_as_clean_text": {
+        "value": 1.0,
+        "hits": 60,
+        "n": 60,
+        "ci95": [
+          0.94,
+          1.0
+        ]
+      },
+      "mean_ocr_confidence": 0.919,
+      "extraction_latency_ms": {
+        "p50": 462.1,
+        "p95": 574.8
+      },
+      "runbook_top1_accuracy": {
+        "value": 0.615,
+        "hits": 32,
+        "n": 52,
+        "ci95": [
+          0.48,
+          0.735
+        ]
+      },
+      "module_accuracy": {
+        "value": 0.692,
+        "hits": 36,
+        "n": 52,
+        "ci95": [
+          0.557,
+          0.801
+        ]
+      },
+      "priority_accuracy": {
+        "value": 0.731,
+        "hits": 38,
+        "n": 52,
+        "ci95": [
+          0.597,
+          0.832
+        ]
+      },
+      "out_of_scope_precision": {
+        "value": 0.667,
+        "hits": 2,
+        "n": 3,
+        "ci95": [
+          0.208,
+          0.939
+        ]
+      },
+      "out_of_scope_recall": {
+        "value": 0.25,
+        "hits": 2,
+        "n": 8,
+        "ci95": [
+          0.071,
+          0.591
+        ]
+      },
+      "accuracy_above_threshold": {
+        "value": 0.9,
+        "hits": 18,
+        "n": 20,
+        "ci95": [
+          0.699,
+          0.972
+        ]
+      },
+      "coverage_above_threshold": {
+        "value": 0.333,
+        "hits": 20,
+        "n": 60,
+        "ci95": [
+          0.227,
+          0.459
+        ]
+      }
+    },
+    "scanned_pdf": {
+      "method": "pdf_ocr",
+      "cer": 0.0112,
+      "wer": 0.0937,
+      "ticket_id_exact": {
+        "value": 0.967,
+        "hits": 58,
+        "n": 60,
+        "ci95": [
+          0.886,
+          0.991
+        ]
+      },
+      "same_runbook_as_clean_text": {
+        "value": 0.983,
+        "hits": 59,
+        "n": 60,
+        "ci95": [
+          0.911,
+          0.997
+        ]
+      },
+      "mean_ocr_confidence": 0.916,
+      "extraction_latency_ms": {
+        "p50": 452.8,
+        "p95": 590.9
+      },
+      "runbook_top1_accuracy": {
+        "value": 0.615,
+        "hits": 32,
+        "n": 52,
+        "ci95": [
+          0.48,
+          0.735
+        ]
+      },
+      "module_accuracy": {
+        "value": 0.692,
+        "hits": 36,
+        "n": 52,
+        "ci95": [
+          0.557,
+          0.801
+        ]
+      },
+      "priority_accuracy": {
+        "value": 0.75,
+        "hits": 39,
+        "n": 52,
+        "ci95": [
+          0.618,
+          0.848
+        ]
+      },
+      "out_of_scope_precision": {
+        "value": 0.667,
+        "hits": 2,
+        "n": 3,
+        "ci95": [
+          0.208,
+          0.939
+        ]
+      },
+      "out_of_scope_recall": {
+        "value": 0.25,
+        "hits": 2,
+        "n": 8,
+        "ci95": [
+          0.071,
+          0.591
+        ]
+      },
+      "accuracy_above_threshold": {
+        "value": 0.9,
+        "hits": 18,
+        "n": 20,
+        "ci95": [
+          0.699,
+          0.972
+        ]
+      },
+      "coverage_above_threshold": {
+        "value": 0.333,
+        "hits": 20,
+        "n": 60,
+        "ci95": [
+          0.227,
+          0.459
+        ]
+      }
+    }
+  }
+}

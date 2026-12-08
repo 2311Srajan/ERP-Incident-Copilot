@@ -9,3 +9,5 @@ var/
 .DS_Store
 *.tsbuildinfo
 .claude/
+data/documents/
+data/documents2/

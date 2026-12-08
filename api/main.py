@@ -6,12 +6,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 from engine import load_engine
 from engine.agent import merge, run_agent
+from engine.ingest import IngestError, extract
 from engine.triage import OOS
+
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+OCR_REVIEW_BELOW = 0.80  # mean Tesseract word confidence
 
 
 class TriageRequest(BaseModel):
@@ -63,6 +68,25 @@ def create_app(feedback_path=None):
             result = merge(engine, result, answer)
         return {**result, "runbook": engine.runbooks.get(result["runbook_id"]),
                 "agent": {"reason": answer["reason"], "steps": answer["steps"]} if answer else None}
+
+    @app.post("/api/triage/document")
+    async def triage_document(file: UploadFile = File(...)):
+        """Triage a ticket uploaded as a PDF (text layer or scanned) or an image (PNG/JPG), via OCR."""
+        data = await file.read()
+        if len(data) > MAX_UPLOAD_BYTES:
+            raise HTTPException(413, "Upload is larger than 10 MB")
+        try:
+            doc = extract(data, file.filename or "")
+        except IngestError as e:
+            raise HTTPException(422, str(e)) from e
+        with lock:
+            result = engine.triage(doc["text"])
+        low_ocr = doc["ocr_confidence"] is not None and doc["ocr_confidence"] < OCR_REVIEW_BELOW
+        if low_ocr:
+            result["needs_review"] = True  # a poor scan never gets one-click approval
+        return {**result, "runbook": engine.runbooks.get(result["runbook_id"]), "agent": None,
+                "document": {k: doc[k] for k in ("text", "fields", "method", "pages", "ocr_confidence")},
+                "low_ocr_confidence": low_ocr}
 
     @app.post("/api/feedback")
     def feedback(request: FeedbackRequest):
