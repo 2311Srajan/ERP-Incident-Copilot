@@ -84,6 +84,33 @@ curl -F "file=@data/documents/EVAL-01_scan.jpg" http://localhost:8000/api/triage
 ```
 Needs the `tesseract` and `pdftoppm` (poppler) binaries; the Docker image installs both.
 
+## Batch ETL pipeline in Apache Airflow
+
+Besides the one-ticket API, the documents can be processed in batches. `pipeline/etl.py` is a four-step ETL, and `dags/erp_ticket_intake.py` schedules it daily in Airflow 3 (TaskFlow API, 2 retries per task, one run at a time):
+
+```
+extract  ->  transform  ->  quality_gate  ->  load
+pypdf or     redact,        stop the run       dt=YYYY-MM-DD/
+Tesseract    triage,        on bad input       tickets.jsonl, summary.csv, quality.json
+OCR          flag low OCR
+```
+
+- Tasks pass only file paths through XCom. The data is staged as JSON, so a large inbox doesn't go through the Airflow database.
+- The quality gate fails the run if more than 5% of files can't be read, more than 10% have no ticket ID, or any document has no text.
+- The load writes one partition per run date and replaces it on a re-run, so running the same day twice doesn't duplicate rows.
+- The ETL functions are plain Python, so they're unit tested without Airflow (`tests/test_pipeline.py`).
+
+**What a run looks like.** The CI `airflow` job runs `airflow dags test` on the 180 documents that `scripts/make_documents.py` makes from the first held-out set (60 digital PDFs, 60 scanned JPGs, 60 scanned PDFs). All 180 were extracted and triaged, none failed, 2 came out without a ticket ID (both scans), and 113 were flagged for a person to review. The whole DAG ran in about 50 seconds on a GitHub runner.
+
+```bash
+pip install "apache-airflow==3.4.0" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-3.13.txt"
+python scripts/make_documents.py
+export AIRFLOW__CORE__DAGS_FOLDER=$PWD/dags
+airflow db migrate && airflow dags test erp_ticket_intake 2026-12-10
+cat var/pipeline/warehouse/dt=2026-12-10/quality.json
+```
+Set `ERP_INBOX_DIR` to read another folder and `ERP_PIPELINE_DIR` to write somewhere else.
+
 ## How it works
 
 ```
@@ -113,6 +140,8 @@ The engine exists twice: in Python for the API, and in TypeScript so that the de
 | `web/` | TypeScript dashboard, built into `docs/` for GitHub Pages |
 | `data/` | Runbooks, tickets and the shared engine config |
 | `scripts/` | Training data generator, threshold tuning, evaluation |
+| `pipeline/` | Batch ETL: extract, transform, quality check, load |
+| `dags/` | Airflow DAG that schedules the batch ETL |
 
 ## Run it
 
