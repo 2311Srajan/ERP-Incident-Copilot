@@ -3,5 +3,5 @@ uvicorn==0.55.0
 certifi==2026.11.20
 pypdf==6.17.0
 pytesseract==0.3.13
-pillow==13.0.0.post1
+pillow==13.0.0
 python-multipart==0.0.32
