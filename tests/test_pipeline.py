@@ -70,7 +70,7 @@ def test_dag_structure():
 
     bag = DagBag(dag_folder=str(Path(__file__).resolve().parent.parent / "dags"))
     assert not bag.import_errors
-    dag = bag.get_dag("erp_ticket_intake")
+    dag = bag.dags["erp_ticket_intake"]
     assert set(dag.task_ids) == {"extract", "transform", "quality_gate", "load"}
 
 
