@@ -28,3 +28,23 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+  airflow:
+    runs-on: ubuntu-latest
+    env:
+      AIRFLOW_HOME: ${{ github.workspace }}/var/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr poppler-utils
+      - run: pip install "apache-airflow==3.4.0" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-3.13.txt"
+      - run: pip install pypdf==6.17.0 pytesseract==0.3.13 pillow==13.0.0 reportlab==5.0.1 pytest==9.2.0
+      - run: pytest -q tests/test_pipeline.py
+      - run: python scripts/make_documents.py
+      - run: airflow db migrate
+      - name: Run the DAG end to end on the 180 generated documents
+        run: airflow dags test erp_ticket_intake 2026-12-10
+      - run: cat var/pipeline/warehouse/dt=2026-12-10/quality.json
