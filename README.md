@@ -142,6 +142,11 @@ The engine exists twice: in Python for the API, and in TypeScript so that the de
 | `scripts/` | Training data generator, threshold tuning, evaluation |
 | `pipeline/` | Batch ETL: extract, transform, quality check, load |
 | `dags/` | Airflow DAG that schedules the batch ETL |
+| `intake-dotnet/` | ASP.NET Core (C#) ticket-intake API in front of the Python triage API |
+
+## Ticket intake API (.NET)
+
+`intake-dotnet/` is an ASP.NET Core 8 (C#) service that collects tickets, validates them, redacts PII with the same rules as the Python engine, calls `POST /api/triage`, and stores the result. If the triage API is down, tickets are kept as `pending_triage` and can be retried; an `Idempotency-Key` header stops duplicates. Its 10 tests run in CI, and all 60 held-out tickets went through it and the Python API end to end (p95 6.5 ms). See [intake-dotnet/README.md](intake-dotnet/README.md) and [openapi.yaml](intake-dotnet/openapi.yaml).
 
 ## Run it
 

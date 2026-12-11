@@ -1,0 +1,88 @@
+openapi: 3.0.3
+info:
+  title: ERP Incident Copilot - Ticket Intake API (.NET)
+  version: 1.0.0
+  description: >
+    ASP.NET Core service that collects SAP support tickets, validates and redacts them,
+    sends them to the Python triage API and stores the result. All data is synthetic.
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses: { '200': { description: Service is up } }
+  /api/tickets:
+    post:
+      summary: Submit a ticket
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: false
+          schema: { type: string }
+          description: Re-sending the same key returns the first ticket instead of creating a duplicate.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TicketRequest' }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Ticket' } } } }
+        '200': { description: Already received with this Idempotency-Key }
+        '400': { description: Validation errors, content: { application/json: { schema: { $ref: '#/components/schemas/Errors' } } } }
+    get:
+      summary: List tickets
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [triaged, pending_triage] } }
+        - { in: query, name: module, schema: { type: string } }
+      responses:
+        '200': { description: Tickets, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Ticket' } } } } }
+  /api/tickets/{id}:
+    get:
+      summary: Get one ticket
+      parameters: [ { in: path, name: id, required: true, schema: { type: string } } ]
+      responses: { '200': { description: Ticket }, '404': { description: Not found } }
+  /api/tickets/{id}/retry-triage:
+    post:
+      summary: Re-run triage for a ticket saved while the triage API was down
+      parameters: [ { in: path, name: id, required: true, schema: { type: string } } ]
+      responses: { '200': { description: Triaged }, '404': { description: Not found }, '503': { description: Triage API still down } }
+  /api/stats:
+    get:
+      summary: Counts by status, module and priority, and how many need review
+      responses: { '200': { description: Stats } }
+components:
+  schemas:
+    TicketRequest:
+      type: object
+      required: [text]
+      properties:
+        text: { type: string, minLength: 3, maxLength: 5000 }
+        reportedBy: { type: string, maxLength: 100 }
+        department: { type: string, maxLength: 100 }
+        source: { type: string, enum: [portal, email, phone, document], default: portal }
+    Triage:
+      type: object
+      properties:
+        module: { type: string }
+        priority: { type: string, example: P2 }
+        runbookId: { type: string }
+        confidence: { type: number }
+        needsReview: { type: boolean }
+        outOfScope: { type: boolean }
+    Ticket:
+      type: object
+      properties:
+        id: { type: string, example: INT-00001 }
+        text: { type: string, description: Redacted ticket text }
+        reportedBy: { type: string }
+        department: { type: string }
+        source: { type: string }
+        receivedAt: { type: string, format: date-time }
+        status: { type: string, enum: [triaged, pending_triage] }
+        triage: { $ref: '#/components/schemas/Triage' }
+        idempotencyKey: { type: string }
+    Errors:
+      type: object
+      properties:
+        errors:
+          type: array
+          items: { type: object, properties: { field: { type: string }, message: { type: string } } }
