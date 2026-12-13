@@ -1,0 +1,17 @@
+name: .NET intake API
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: intake-dotnet
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet build IntakeService -c Release
+      - run: dotnet run --project IntakeService.Tests
