@@ -3,66 +3,66 @@
   "tickets": 60,
   "clean_text": {
     "runbook_top1_accuracy": {
-      "value": 0.558,
-      "hits": 29,
+      "value": 0.712,
+      "hits": 37,
       "n": 52,
       "ci95": [
-        0.423,
-        0.684
+        0.577,
+        0.817
       ]
     },
     "module_accuracy": {
-      "value": 0.635,
-      "hits": 33,
+      "value": 0.75,
+      "hits": 39,
       "n": 52,
       "ci95": [
-        0.499,
-        0.752
+        0.618,
+        0.848
       ]
     },
     "priority_accuracy": {
-      "value": 0.654,
-      "hits": 34,
+      "value": 0.731,
+      "hits": 38,
       "n": 52,
       "ci95": [
-        0.518,
-        0.768
+        0.597,
+        0.832
       ]
     },
     "out_of_scope_precision": {
-      "value": 0.571,
-      "hits": 4,
-      "n": 7,
+      "value": 0.75,
+      "hits": 6,
+      "n": 8,
       "ci95": [
-        0.25,
-        0.842
+        0.409,
+        0.929
       ]
     },
     "out_of_scope_recall": {
-      "value": 0.5,
-      "hits": 4,
+      "value": 0.75,
+      "hits": 6,
       "n": 8,
       "ci95": [
-        0.215,
-        0.785
+        0.409,
+        0.929
       ]
     },
     "accuracy_above_threshold": {
-      "value": 0.773,
-      "hits": 17,
-      "n": 22,
+      "value": 0.952,
+      "hits": 20,
+      "n": 21,
       "ci95": [
-        0.566,
-        0.899
+        0.773,
+        0.992
       ]
     },
     "coverage_above_threshold": {
-      "value": 0.367,
-      "hits": 22,
+      "value": 0.35,
+      "hits": 21,
       "n": 60,
       "ci95": [
-        0.256,
-        0.493
+        0.242,
+        0.476
       ]
     }
   },
@@ -91,70 +91,70 @@
       },
       "mean_ocr_confidence": null,
       "extraction_latency_ms": {
-        "p50": 1.9,
-        "p95": 2.5
+        "p50": 2.2,
+        "p95": 2.7
       },
       "runbook_top1_accuracy": {
-        "value": 0.558,
-        "hits": 29,
+        "value": 0.712,
+        "hits": 37,
         "n": 52,
         "ci95": [
-          0.423,
-          0.684
+          0.577,
+          0.817
         ]
       },
       "module_accuracy": {
-        "value": 0.635,
-        "hits": 33,
+        "value": 0.75,
+        "hits": 39,
         "n": 52,
         "ci95": [
-          0.499,
-          0.752
+          0.618,
+          0.848
         ]
       },
       "priority_accuracy": {
-        "value": 0.654,
-        "hits": 34,
+        "value": 0.731,
+        "hits": 38,
         "n": 52,
         "ci95": [
-          0.518,
-          0.768
+          0.597,
+          0.832
         ]
       },
       "out_of_scope_precision": {
-        "value": 0.571,
-        "hits": 4,
-        "n": 7,
+        "value": 0.75,
+        "hits": 6,
+        "n": 8,
         "ci95": [
-          0.25,
-          0.842
+          0.409,
+          0.929
         ]
       },
       "out_of_scope_recall": {
-        "value": 0.5,
-        "hits": 4,
+        "value": 0.75,
+        "hits": 6,
         "n": 8,
         "ci95": [
-          0.215,
-          0.785
+          0.409,
+          0.929
         ]
       },
       "accuracy_above_threshold": {
-        "value": 0.773,
-        "hits": 17,
-        "n": 22,
+        "value": 0.952,
+        "hits": 20,
+        "n": 21,
         "ci95": [
-          0.566,
-          0.899
+          0.773,
+          0.992
         ]
       },
       "coverage_above_threshold": {
-        "value": 0.367,
-        "hits": 22,
+        "value": 0.35,
+        "hits": 21,
         "n": 60,
         "ci95": [
-          0.256,
-          0.493
+          0.242,
+          0.476
         ]
       }
     },
@@ -182,61 +182,61 @@
       },
       "mean_ocr_confidence": 0.922,
       "extraction_latency_ms": {
-        "p50": 478.1,
-        "p95": 672.5
+        "p50": 467.8,
+        "p95": 525.1
       },
       "runbook_top1_accuracy": {
-        "value": 0.558,
-        "hits": 29,
+        "value": 0.712,
+        "hits": 37,
         "n": 52,
         "ci95": [
-          0.423,
-          0.684
+          0.577,
+          0.817
         ]
       },
       "module_accuracy": {
-        "value": 0.635,
-        "hits": 33,
+        "value": 0.75,
+        "hits": 39,
         "n": 52,
         "ci95": [
-          0.499,
-          0.752
+          0.618,
+          0.848
         ]
       },
       "priority_accuracy": {
-        "value": 0.654,
-        "hits": 34,
+        "value": 0.731,
+        "hits": 38,
         "n": 52,
         "ci95": [
-          0.518,
-          0.768
+          0.597,
+          0.832
         ]
       },
       "out_of_scope_precision": {
-        "value": 0.571,
-        "hits": 4,
-        "n": 7,
+        "value": 0.75,
+        "hits": 6,
+        "n": 8,
         "ci95": [
-          0.25,
-          0.842
+          0.409,
+          0.929
         ]
       },
       "out_of_scope_recall": {
-        "value": 0.5,
-        "hits": 4,
+        "value": 0.75,
+        "hits": 6,
         "n": 8,
         "ci95": [
-          0.215,
-          0.785
+          0.409,
+          0.929
         ]
       },
       "accuracy_above_threshold": {
-        "value": 0.773,
-        "hits": 17,
+        "value": 0.955,
+        "hits": 21,
         "n": 22,
         "ci95": [
-          0.566,
-          0.899
+          0.782,
+          0.992
         ]
       },
       "coverage_above_threshold": {
@@ -263,80 +263,80 @@
         ]
       },
       "same_runbook_as_clean_text": {
-        "value": 1.0,
-        "hits": 60,
+        "value": 0.983,
+        "hits": 59,
         "n": 60,
         "ci95": [
-          0.94,
-          1.0
+          0.911,
+          0.997
         ]
       },
       "mean_ocr_confidence": 0.923,
       "extraction_latency_ms": {
-        "p50": 511.4,
-        "p95": 681.7
+        "p50": 490.7,
+        "p95": 532.4
       },
       "runbook_top1_accuracy": {
-        "value": 0.558,
-        "hits": 29,
+        "value": 0.692,
+        "hits": 36,
         "n": 52,
         "ci95": [
-          0.423,
-          0.684
+          0.557,
+          0.801
         ]
       },
       "module_accuracy": {
-        "value": 0.635,
-        "hits": 33,
+        "value": 0.731,
+        "hits": 38,
         "n": 52,
         "ci95": [
-          0.499,
-          0.752
+          0.597,
+          0.832
         ]
       },
       "priority_accuracy": {
-        "value": 0.654,
-        "hits": 34,
+        "value": 0.731,
+        "hits": 38,
         "n": 52,
         "ci95": [
-          0.518,
-          0.768
+          0.597,
+          0.832
         ]
       },
       "out_of_scope_precision": {
-        "value": 0.571,
-        "hits": 4,
-        "n": 7,
+        "value": 0.75,
+        "hits": 6,
+        "n": 8,
         "ci95": [
-          0.25,
-          0.842
+          0.409,
+          0.929
         ]
       },
       "out_of_scope_recall": {
-        "value": 0.5,
-        "hits": 4,
+        "value": 0.75,
+        "hits": 6,
         "n": 8,
         "ci95": [
-          0.215,
-          0.785
+          0.409,
+          0.929
         ]
       },
       "accuracy_above_threshold": {
-        "value": 0.773,
-        "hits": 17,
-        "n": 22,
+        "value": 0.952,
+        "hits": 20,
+        "n": 21,
         "ci95": [
-          0.566,
-          0.899
+          0.773,
+          0.992
         ]
       },
       "coverage_above_threshold": {
-        "value": 0.367,
-        "hits": 22,
+        "value": 0.35,
+        "hits": 21,
         "n": 60,
         "ci95": [
-          0.256,
-          0.493
+          0.242,
+          0.476
         ]
       }
     }

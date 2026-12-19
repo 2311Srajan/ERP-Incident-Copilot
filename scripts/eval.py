@@ -1,4 +1,7 @@
-"""Run the held-out evaluation and write reports/eval_results.json. Never tune on these tickets."""
+"""Run the held-out evaluation and write reports/eval_results.json. Never tune on these tickets.
+
+`--set 2` scores the second held-out set and writes reports/eval_results_set2.json.
+"""
 import json
 import math
 import statistics
@@ -61,8 +64,11 @@ def print_table(metrics):
 
 
 def main():
+    second = sys.argv[1:] == ["--set", "2"]
     engine = load_engine()
-    tickets = json.loads((ROOT / "data/tickets_eval.json").read_text(encoding="utf-8"))
+    source = "data/tickets_eval2.json" if second else "data/tickets_eval.json"
+    suffix = "_set2" if second else ""
+    tickets = json.loads((ROOT / source).read_text(encoding="utf-8"))
     rows, latencies = [], []
     for t in tickets:
         for _ in range(LATENCY_REPEATS):
@@ -82,8 +88,8 @@ def main():
                        "p95": round(statistics.quantiles(latencies, n=20)[18], 2)},
     }
     (ROOT / "reports").mkdir(exist_ok=True)
-    (ROOT / "reports/eval_results.json").write_text(json.dumps(results, indent=2) + "\n")
-    (ROOT / "reports/eval_predictions.json").write_text(json.dumps(rows, indent=1) + "\n")
+    (ROOT / f"reports/eval_results{suffix}.json").write_text(json.dumps(results, indent=2) + "\n")
+    (ROOT / f"reports/eval_predictions{suffix}.json").write_text(json.dumps(rows, indent=1) + "\n")
 
     print(f"Held-out evaluation on {len(rows)} SYNTHETIC tickets ({len(rows) - out_of_scope} SAP, "
           f"{out_of_scope} out of scope)\n")

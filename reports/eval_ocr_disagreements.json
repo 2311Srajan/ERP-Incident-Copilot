@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "format": "scanned_pdf",
+  "id": "EVAL-40",
+  "truth": "whenever i open the stock report it crashes with a long error page",
+  "extracted": "whenever i open.the stock report it crashes with a jong error page",
+  "clean_prediction": "RB-BC-02",
+  "document_prediction": "RB-SEC-02"
+ }
+]

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Service desk: ticket entry (demo)</title>
+<style>
+body{font:15px system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#1b1f24}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:8px;font:inherit;box-sizing:border-box}
+button{margin-top:16px;padding:10px 18px;font:inherit}
+[role=alert]{color:#b00020;min-height:1.4em;margin-top:8px}
+table{border-collapse:collapse;width:100%;margin-top:24px}th,td{border:1px solid #bbb;padding:6px;text-align:left}
+</style>
+</head>
+<body>
+<h1>Ticket entry</h1>
+<p>Demo of an old service-desk screen with no API. Synthetic data only.</p>
+<form id="form" novalidate>
+  <label for="ref">Reference</label><input id="ref">
+  <label for="text">Description</label><textarea id="text" rows="3"></textarea>
+  <label for="module">Module</label><input id="module">
+  <label for="priority">Priority</label>
+  <select id="priority"><option value="">Select</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
+  <label for="runbook">Runbook</label><input id="runbook">
+  <label for="queue">Queue</label>
+  <select id="queue"><option value="">Select</option><option>Pending approval</option><option>Manual review</option></select>
+  <button>Save ticket</button>
+  <div role="alert" id="error"></div>
+</form>
+<output id="saved"></output>
+<table><thead><tr><th>Number</th><th>Reference</th><th>Module</th><th>Priority</th><th>Queue</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const $ = (id) => document.getElementById(id);
+const rows = [];
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  $("error").textContent = "";
+  $("saved").textContent = "";
+  const t = Object.fromEntries(["ref", "text", "module", "priority", "runbook", "queue"].map((k) => [k, $(k).value.trim()]));
+  const missing = ["ref", "text", "module", "priority", "queue"].find((k) => !t[k]);
+  if (missing) { $("error").textContent = `Missing field: ${missing}`; return; }
+  if (rows.some((r) => r.ref === t.ref)) { $("error").textContent = `Duplicate reference: ${t.ref}`; return; }
+  rows.push(t);
+  const number = `SD-${String(rows.length).padStart(4, "0")}`;
+  const row = $("rows").insertRow();
+  [number, t.ref, t.module, t.priority, t.queue].forEach((v) => { row.insertCell().textContent = v; });
+  $("form").reset();
+  $("saved").textContent = number;
+});
+</script>
+</body>
+</html>

@@ -31,23 +31,24 @@ Approved and edited tickets go back into the search index, so later suggestions 
 
 ## Results
 
-These numbers come from `python scripts/eval.py` on 60 held-out tickets (52 SAP, 8 out of scope). The full output is in [reports/eval_results.json](reports/eval_results.json).
+`python scripts/eval.py` scores the engine on two held-out sets of 60 tickets each (52 SAP, 8 out of scope). `--set 2` runs the second one. Full output: [set 1](reports/eval_results.json), [set 2](reports/eval_results_set2.json).
 
-| Measure | Result | Tickets | 95% interval |
-|---|---|---|---|
-| Correct runbook (1 of 26) | 55.8% | 29/52 | 42.3% to 68.4% |
-| Correct module | 63.5% | 33/52 | 49.9% to 75.2% |
-| Correct priority | 65.4% | 34/52 | 51.8% to 76.8% |
-| Out-of-scope precision | 57.1% | 4/7 | 25.0% to 84.2% |
-| Out-of-scope recall | 50.0% | 4/8 | 21.5% to 78.5% |
-| Accuracy above the confidence threshold | 77.3% | 17/22 | 56.6% to 89.9% |
-| Tickets above the threshold | 36.7% | 22/60 | 25.6% to 49.3% |
+| Measure | Set 1 before | **Set 1 now** | Set 2 before | **Set 2 now** |
+|---|---|---|---|---|
+| Correct runbook (1 of 26) | 55.8% (29/52) | **71.2% (37/52)** | 61.5% (32/52) | **76.9% (40/52)** |
+| Correct module | 63.5% (33/52) | **75.0% (39/52)** | 69.2% (36/52) | **82.7% (43/52)** |
+| Correct priority | 65.4% (34/52) | **73.1% (38/52)** | 75.0% (39/52) | **69.2% (36/52)** |
+| Out-of-scope recall | 4/8 | **6/8** | 2/8 | **4/8** |
+| Accuracy above the confidence threshold | 77.3% (17/22) | **95.2% (20/21)** | 90.0% (18/20) | **100% (16/16)** |
+| Tickets above the threshold | 36.7% | **35.0%** | 33.3% | **26.7%** |
 
-Triage latency was 0.63 ms at p50 and 1.3 ms at p95 (Python engine, on a laptop).
+Over both sets the correct runbook rate went from 58.7% (61/104) to **74.0% (77/104)**, 95% interval 64.9% to 81.5%. Triage latency was 0.65 ms at p50 and 1.1 ms at p95 (Python engine).
 
-**How to read this.** On the training tickets, with each ticket's whole template left out, accuracy was 92.8%. On held-out tickets it fell to 55.8%. Word matching copes with familiar phrasing and struggles when users describe a problem in new words. The confidence score helps (77.3% above the threshold, 55.8% overall on SAP tickets), but 5 of 22 confident suggestions were still wrong. That is why a person approves every ticket.
+**What changed.** The first version knew mostly SAP wording, so it missed tickets in plain language ("my boss never got the purchase order to sign off"). [data/paraphrases.json](data/paraphrases.json) adds 210 plain-language training tickets in English and Hinglish. The threshold was then re-tuned on training tickets only, from 0.6 to 0.7.
 
-**How the test was kept fair.** The engine and threshold were committed before the held-out tickets were written (see the git history), and nothing was tuned after the first run. The same author, working with an AI assistant, wrote both sets, so real tickets could be harder.
+**How to read this.** About 1 in 4 runbooks is still wrong, so a person approves every ticket. Priority got worse on set 2. Confident suggestions are now more reliable, but only about 3 in 10 tickets reach the threshold.
+
+**How the test was kept fair.** The new training tickets were written without opening either held-out file, none of them matches a held-out ticket, and the change was committed before scoring. Both sets were scored once after it and nothing was tuned on the result. Two limits: both sets had already been used to score the earlier version, and an AI assistant helped write the training and test tickets, so real tickets could be harder.
 
 ## Document intake: PDF and scanned tickets (OCR)
 
@@ -66,7 +67,7 @@ Results on the **second held-out set** (`--set 2`, 60 tickets that were not look
 |---|---|---|---|---|---|
 | Digital PDF | 0.00% | 0.00% | 60/60 | 60/60 | 2 ms / 4 ms |
 | Scanned JPG | 1.00% | 7.85% | 58/60 | 60/60 | 462 ms / 575 ms |
-| Scanned PDF | 1.12% | 9.37% | 58/60 | 59/60 | 453 ms / 591 ms |
+| Scanned PDF | 1.12% | 9.37% | 58/60 | 60/60 | 453 ms / 591 ms |
 
 **What went wrong first, and the fixes** (found by reading the outputs on set 1):
 
@@ -75,7 +76,7 @@ Results on the **second held-out set** (`--set 2`, 60 tickets that were not look
 - OCR misread labels and IDs (`Ticket 1D:`, `Ticket {D:-EVAL-24`, `EVAL-Ot`). Labels are matched with a small edit distance, and only the number in the ID is repaired (O→0, t→1...). Ticket ID reads went from 86.7% to 100% on set 1.
 - That ID repair first assumed IDs look like `EVAL-07`. On set 2 (`EVAL2-01`) it read **0%** correctly. The repair now keeps whatever prefix was read and fixes only the part after the last separator. The set 2 ID figures above are after that fix; CER, WER and runbook agreement were not changed by it.
 
-The one set 2 disagreement: OCR read "party" as "patty", and the runbook changed. Word-level errors in key nouns matter more than the overall CER suggests. Documents are synthetic and generated, so real phone photos (shadows, perspective, handwriting) will be harder.
+With the current engine, every set 2 document got the same runbook as its clean text. The earlier engine had one mismatch: OCR read "party" as "patty", so errors in key nouns can matter more than the overall CER suggests. Documents are synthetic and generated, so real phone photos (shadows, perspective, handwriting) will be harder.
 
 ```bash
 python scripts/make_documents.py && python scripts/eval_ocr.py
@@ -148,6 +149,34 @@ The engine exists twice: in Python for the API, and in TypeScript so that the de
 
 `intake-dotnet/` is an ASP.NET Core 8 (C#) service that collects tickets, validates them, redacts PII with the same rules as the Python engine, calls `POST /api/triage`, and stores the result. If the triage API is down, tickets are kept as `pending_triage` and can be retried; an `Idempotency-Key` header stops duplicates. Its 10 tests run in CI, and all 60 held-out tickets went through it and the Python API end to end (p95 6.5 ms). See [intake-dotnet/README.md](intake-dotnet/README.md) and [openapi.yaml](intake-dotnet/openapi.yaml).
 
+## RPA bot for a screen without an API
+
+Some service desks only have a web form. [rpa/bot.py](rpa/bot.py) (Playwright) triages each ticket and types it into [a demo form](rpa/legacy_form.html), then reads the saved row back to check it.
+
+- Confident suggestions go to **Pending approval**, the rest to **Manual review**. The bot approves nothing.
+- Personal data is redacted before it is typed.
+- A log stops a re-run from typing a ticket twice. Failures are logged with a screenshot.
+
+In the test, all 60 tickets of held-out set 1 were typed and verified, and a second run skipped all 60. That checks the typing, not whether the suggestion was right.
+
+```bash
+pip install playwright==1.63.0 && playwright install chromium
+python -m rpa.bot
+```
+
+## watsonx Orchestrate agent
+
+[orchestrate/](orchestrate/) packages the engine for IBM watsonx Orchestrate: two read-only Python tools (`triage_ticket`, `get_runbook`) and a [native agent](orchestrate/agents/sap_ticket_agent.yaml) that must say when a suggestion is uncertain.
+
+CI loads the tools and the agent spec with IBM's Agent Development Kit (2.20.0) and runs the tools locally. **It has not been deployed to an Orchestrate instance yet**, so the agent's conversations are untested. To deploy it to your own:
+
+```bash
+pip install ibm-watsonx-orchestrate==2.20.0
+orchestrate env add -n trial -u <your instance URL>
+orchestrate env activate trial
+./orchestrate/deploy.sh
+```
+
 ## Run it
 
 API, on http://localhost:8000/docs:
@@ -208,7 +237,7 @@ Set `GEMINI_API_KEY` for the API and send `"use_llm": true`, or enter a key in t
 
 - Synthetic data only, and a small test set with wide intervals.
 - Not connected to SAP or to a ticketing tool.
-- Out-of-scope detection is weak: it caught 4 of 8 held-out cases.
+- Out-of-scope detection is weak: it caught 10 of 16 held-out cases.
 - Confidence is a score, not a calibrated probability.
 - Redaction is rule-based. It catches emails, phone numbers and common ways of writing names and user IDs, but can miss a name with no cue such as "my name is".
 - The API has no login. Do not expose it publicly.

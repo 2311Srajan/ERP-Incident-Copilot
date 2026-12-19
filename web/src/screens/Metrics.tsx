@@ -58,8 +58,8 @@ export function Metrics({ state }: { state: State }) {
 
       <h2>Held-out evaluation</h2>
       <p className="measure">
-        {results.tickets} synthetic tickets in different wording from the training data, run once after the engine was
-        frozen. The sample is small, so read each result with its range. Below the {percent(results.confidence_threshold)}{" "}
+        {results.tickets} synthetic tickets in different wording from the training data. The engine was not tuned on
+        them. The sample is small, so read each result with its range. Below the {percent(results.confidence_threshold)}{" "}
         confidence threshold, a person must review the ticket.
       </p>
       <div className="scroll">

@@ -15,6 +15,26 @@ jobs:
       - run: pytest -q
       - run: python scripts/eval.py
       - run: python scripts/make_documents.py && python scripts/eval_ocr.py
+  rpa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt playwright==1.63.0
+      - run: playwright install --with-deps chromium
+      - run: pytest -q tests/test_rpa.py
+      - run: python -m rpa.bot
+  orchestrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install ibm-watsonx-orchestrate==2.20.0 pytest==9.2.0
+      - run: pytest -q tests/test_orchestrate.py
   web:
     runs-on: ubuntu-latest
     defaults:

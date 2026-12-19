@@ -7,7 +7,7 @@
   "predicted": "RB-MM-01",
   "module": "MM",
   "priority": "P3",
-  "confidence": 0.143535,
+  "confidence": 0.265676,
   "needs_review": true
  },
  {
@@ -18,7 +18,7 @@
   "predicted": "RB-MM-01",
   "module": "MM",
   "priority": "P2",
-  "confidence": 0.4601,
+  "confidence": 0.600852,
   "needs_review": true
  },
  {
@@ -26,21 +26,21 @@
   "expected": "RB-MM-02",
   "expected_module": "MM",
   "expected_priority": "P2",
-  "predicted": "RB-CO-01",
-  "module": "CO",
-  "priority": "P3",
-  "confidence": 0.645666,
-  "needs_review": false
+  "predicted": "RB-MM-02",
+  "module": "MM",
+  "priority": "P2",
+  "confidence": 0.381984,
+  "needs_review": true
  },
  {
   "id": "EVAL-04",
   "expected": "RB-MM-02",
   "expected_module": "MM",
   "expected_priority": "P3",
-  "predicted": "RB-MM-03",
+  "predicted": "RB-MM-02",
   "module": "MM",
-  "priority": "P3",
-  "confidence": 0.326309,
+  "priority": "P2",
+  "confidence": 0.330807,
   "needs_review": true
  },
  {
@@ -48,10 +48,10 @@
   "expected": "RB-MM-03",
   "expected_module": "MM",
   "expected_priority": "P3",
-  "predicted": "RB-MM-05",
+  "predicted": "RB-MM-03",
   "module": "MM",
   "priority": "P3",
-  "confidence": 0.30933,
+  "confidence": 0.352793,
   "needs_review": true
  },
  {
@@ -59,10 +59,10 @@
   "expected": "RB-MM-03",
   "expected_module": "MM",
   "expected_priority": "P2",
-  "predicted": "RB-MM-03",
-  "module": "MM",
+  "predicted": "RB-SD-05",
+  "module": "SD",
   "priority": "P2",
-  "confidence": 0.232207,
+  "confidence": 0.352838,
   "needs_review": true
  },
  {
@@ -70,10 +70,10 @@
   "expected": "RB-MM-04",
   "expected_module": "MM",
   "expected_priority": "P3",
-  "predicted": "RB-FI-01",
-  "module": "FI",
-  "priority": "P2",
-  "confidence": 0.152899,
+  "predicted": "RB-MM-04",
+  "module": "MM",
+  "priority": "P3",
+  "confidence": 0.473495,
   "needs_review": true
  },
  {
@@ -81,10 +81,10 @@
   "expected": "RB-MM-04",
   "expected_module": "MM",
   "expected_priority": "P3",
-  "predicted": "RB-FI-04",
-  "module": "FI",
-  "priority": "P3",
-  "confidence": 0.128133,
+  "predicted": "RB-BC-01",
+  "module": "BASIS",
+  "priority": "P2",
+  "confidence": 0.217054,
   "needs_review": true
  },
  {
@@ -95,8 +95,8 @@
   "predicted": "RB-PP-01",
   "module": "PP",
   "priority": "P2",
-  "confidence": 0.684367,
-  "needs_review": false
+  "confidence": 0.272882,
+  "needs_review": true
  },
  {
   "id": "EVAL-10",
@@ -106,7 +106,7 @@
   "predicted": "OOS",
   "module": "Out of scope",
   "priority": "P4",
-  "confidence": 0.243059,
+  "confidence": 0.230741,
   "needs_review": true
  },
  {
@@ -117,7 +117,7 @@
   "predicted": "RB-SD-01",
   "module": "SD",
   "priority": "P2",
-  "confidence": 0.801304,
+  "confidence": 0.887712,
   "needs_review": false
  },
  {
@@ -125,10 +125,10 @@
   "expected": "RB-SD-01",
   "expected_module": "SD",
   "expected_priority": "P3",
-  "predicted": "RB-FI-02",
-  "module": "FI",
+  "predicted": "RB-PP-01",
+  "module": "PP",
   "priority": "P2",
-  "confidence": 0.293192,
+  "confidence": 0.245643,
   "needs_review": true
  },
  {
@@ -136,21 +136,21 @@
   "expected": "RB-SD-02",
   "expected_module": "SD",
   "expected_priority": "P3",
-  "predicted": "RB-MM-02",
-  "module": "MM",
-  "priority": "P2",
-  "confidence": 0.093108,
-  "needs_review": true
+  "predicted": "RB-SD-02",
+  "module": "SD",
+  "priority": "P3",
+  "confidence": 0.729948,
+  "needs_review": false
  },
  {
   "id": "EVAL-14",
   "expected": "RB-SD-02",
   "expected_module": "SD",
   "expected_priority": "P3",
-  "predicted": "RB-SD-01",
+  "predicted": "RB-SD-05",
   "module": "SD",
   "priority": "P2",
-  "confidence": 0.462296,
+  "confidence": 0.375663,
   "needs_review": true
  },
  {
@@ -161,7 +161,7 @@
   "predicted": "RB-SD-03",
   "module": "SD",
   "priority": "P2",
-  "confidence": 0.487401,
+  "confidence": 0.406094,
   "needs_review": true
  },
  {
@@ -172,7 +172,7 @@
   "predicted": "RB-FI-01",
   "module": "FI",
   "priority": "P1",
-  "confidence": 0.315759,
+  "confidence": 0.27962,
   "needs_review": true
  },
  {
@@ -183,7 +183,7 @@
   "predicted": "RB-SD-04",
   "module": "SD",
   "priority": "P3",
-  "confidence": 0.778233,
+  "confidence": 0.70937,
   "needs_review": false
  },
  {
@@ -194,7 +194,7 @@
   "predicted": "RB-BC-03",
   "module": "BASIS",
   "priority": "P3",
-  "confidence": 0.544908,
+  "confidence": 0.560622,
   "needs_review": true
  },
  {
@@ -205,8 +205,8 @@
   "predicted": "RB-SD-05",
   "module": "SD",
   "priority": "P2",
-  "confidence": 0.300917,
-  "needs_review": true
+  "confidence": 0.879791,
+  "needs_review": false
  },
  {
   "id": "EVAL-20",
@@ -216,8 +216,8 @@
   "predicted": "RB-SD-05",
   "module": "SD",
   "priority": "P2",
-  "confidence": 0.767348,
-  "needs_review": false
+  "confidence": 0.689212,
+  "needs_review": true
  },
  {
   "id": "EVAL-21",
@@ -227,7 +227,7 @@
   "predicted": "RB-FI-01",
   "module": "FI",
   "priority": "P2",
-  "confidence": 0.19593,
+  "confidence": 0.388883,
   "needs_review": true
  },
  {
@@ -238,8 +238,8 @@
   "predicted": "RB-FI-01",
   "module": "FI",
   "priority": "P1",
-  "confidence": 0.724202,
-  "needs_review": false
+  "confidence": 0.670939,
+  "needs_review": true
  },
  {
   "id": "EVAL-23",
@@ -249,7 +249,7 @@
   "predicted": "RB-FI-02",
   "module": "FI",
   "priority": "P2",
-  "confidence": 0.883734,
+  "confidence": 0.848482,
   "needs_review": false
  },
  {
@@ -268,10 +268,10 @@
   "expected": "RB-FI-03",
   "expected_module": "FI",
   "expected_priority": "P3",
-  "predicted": "RB-CO-01",
-  "module": "CO",
+  "predicted": "RB-FI-03",
+  "module": "FI",
   "priority": "P3",
-  "confidence": 0.307975,
+  "confidence": 0.375982,
   "needs_review": true
  },
  {
@@ -282,18 +282,18 @@
   "predicted": "RB-FI-03",
   "module": "FI",
   "priority": "P3",
-  "confidence": 0.727431,
-  "needs_review": false
+  "confidence": 0.696207,
+  "needs_review": true
  },
  {
   "id": "EVAL-27",
   "expected": "RB-FI-04",
   "expected_module": "FI",
   "expected_priority": "P3",
-  "predicted": "RB-CO-01",
-  "module": "CO",
+  "predicted": "RB-FI-04",
+  "module": "FI",
   "priority": "P3",
-  "confidence": 0.339476,
+  "confidence": 0.137062,
   "needs_review": true
  },
  {
@@ -304,8 +304,8 @@
   "predicted": "RB-FI-04",
   "module": "FI",
   "priority": "P3",
-  "confidence": 0.461727,
-  "needs_review": true
+  "confidence": 0.847848,
+  "needs_review": false
  },
  {
   "id": "EVAL-29",
@@ -315,8 +315,8 @@
   "predicted": "RB-CO-01",
   "module": "CO",
   "priority": "P3",
-  "confidence": 0.277622,
-  "needs_review": true
+  "confidence": 0.874492,
+  "needs_review": false
  },
  {
   "id": "EVAL-30",
@@ -337,7 +337,7 @@
   "predicted": "RB-PP-01",
   "module": "PP",
   "priority": "P2",
-  "confidence": 0.757686,
+  "confidence": 0.77423,
   "needs_review": false
  },
  {
@@ -348,7 +348,7 @@
   "predicted": "RB-PP-01",
   "module": "PP",
   "priority": "P2",
-  "confidence": 1.0,
+  "confidence": 0.833477,
   "needs_review": false
  },
  {
@@ -359,8 +359,8 @@
   "predicted": "RB-PP-02",
   "module": "PP",
   "priority": "P3",
-  "confidence": 0.60169,
-  "needs_review": false
+  "confidence": 0.64821,
+  "needs_review": true
  },
  {
   "id": "EVAL-34",
@@ -370,7 +370,7 @@
   "predicted": "RB-PP-02",
   "module": "PP",
   "priority": "P4",
-  "confidence": 0.481271,
+  "confidence": 0.36558,
   "needs_review": true
  },
  {
@@ -378,10 +378,10 @@
   "expected": "RB-WM-01",
   "expected_module": "WM",
   "expected_priority": "P3",
-  "predicted": "RB-MM-03",
-  "module": "MM",
+  "predicted": "RB-WM-01",
+  "module": "WM",
   "priority": "P3",
-  "confidence": 0.322984,
+  "confidence": 0.465817,
   "needs_review": true
  },
  {
@@ -392,7 +392,7 @@
   "predicted": "RB-WM-01",
   "module": "WM",
   "priority": "P3",
-  "confidence": 0.275506,
+  "confidence": 0.673632,
   "needs_review": true
  },
  {
@@ -400,10 +400,10 @@
   "expected": "RB-BC-01",
   "expected_module": "BASIS",
   "expected_priority": "P3",
-  "predicted": "RB-BC-01",
+  "predicted": "RB-BC-03",
   "module": "BASIS",
-  "priority": "P2",
-  "confidence": 0.444671,
+  "priority": "P3",
+  "confidence": 0.270979,
   "needs_review": true
  },
  {
@@ -411,10 +411,10 @@
   "expected": "RB-BC-01",
   "expected_module": "BASIS",
   "expected_priority": "P2",
-  "predicted": "RB-SD-05",
+  "predicted": "RB-SD-01",
   "module": "SD",
   "priority": "P2",
-  "confidence": 0.153589,
+  "confidence": 0.108436,
   "needs_review": true
  },
  {
@@ -425,18 +425,18 @@
   "predicted": "RB-BC-02",
   "module": "BASIS",
   "priority": "P1",
-  "confidence": 0.633952,
-  "needs_review": false
+  "confidence": 0.503547,
+  "needs_review": true
  },
  {
   "id": "EVAL-40",
   "expected": "RB-BC-02",
   "expected_module": "BASIS",
   "expected_priority": "P3",
-  "predicted": "RB-BC-01",
+  "predicted": "RB-BC-02",
   "module": "BASIS",
   "priority": "P4",
-  "confidence": 0.140085,
+  "confidence": 0.208706,
   "needs_review": true
  },
  {
@@ -447,8 +447,8 @@
   "predicted": "RB-BC-03",
   "module": "BASIS",
   "priority": "P3",
-  "confidence": 0.493275,
-  "needs_review": true
+  "confidence": 1.0,
+  "needs_review": false
  },
  {
   "id": "EVAL-42",
@@ -458,8 +458,8 @@
   "predicted": "RB-BC-03",
   "module": "BASIS",
   "priority": "P2",
-  "confidence": 0.560871,
-  "needs_review": true
+  "confidence": 0.712891,
+  "needs_review": false
  },
  {
   "id": "EVAL-43",
@@ -469,8 +469,8 @@
   "predicted": "RB-SEC-01",
   "module": "Security",
   "priority": "P3",
-  "confidence": 0.518268,
-  "needs_review": true
+  "confidence": 0.858659,
+  "needs_review": false
  },
  {
   "id": "EVAL-44",
@@ -480,18 +480,18 @@
   "predicted": "OOS",
   "module": "Out of scope",
   "priority": "P4",
-  "confidence": 0.841576,
-  "needs_review": false
+  "confidence": 0.612361,
+  "needs_review": true
  },
  {
   "id": "EVAL-45",
   "expected": "RB-SEC-02",
   "expected_module": "Security",
   "expected_priority": "P3",
-  "predicted": "RB-PP-02",
-  "module": "PP",
+  "predicted": "RB-SEC-02",
+  "module": "Security",
   "priority": "P3",
-  "confidence": 0.110356,
+  "confidence": 0.442204,
   "needs_review": true
  },
  {
@@ -502,7 +502,7 @@
   "predicted": "RB-SEC-02",
   "module": "Security",
   "priority": "P3",
-  "confidence": 0.925692,
+  "confidence": 1.0,
   "needs_review": false
  },
  {
@@ -510,10 +510,10 @@
   "expected": "RB-INT-01",
   "expected_module": "Integration",
   "expected_priority": "P3",
-  "predicted": "RB-SD-01",
+  "predicted": "RB-SD-05",
   "module": "SD",
   "priority": "P2",
-  "confidence": 0.29561,
+  "confidence": 0.123299,
   "needs_review": true
  },
  {
@@ -524,7 +524,7 @@
   "predicted": "RB-INT-01",
   "module": "Integration",
   "priority": "P3",
-  "confidence": 0.24742,
+  "confidence": 0.472169,
   "needs_review": true
  },
  {
@@ -532,10 +532,10 @@
   "expected": "RB-INT-02",
   "expected_module": "Integration",
   "expected_priority": "P2",
-  "predicted": "OOS",
-  "module": "Out of scope",
-  "priority": "P4",
-  "confidence": 0.317098,
+  "predicted": "RB-BC-02",
+  "module": "BASIS",
+  "priority": "P2",
+  "confidence": 0.29891,
   "needs_review": true
  },
  {
@@ -546,8 +546,8 @@
   "predicted": "RB-FI-02",
   "module": "FI",
   "priority": "P2",
-  "confidence": 0.660756,
-  "needs_review": false
+  "confidence": 0.504571,
+  "needs_review": true
  },
  {
   "id": "EVAL-51",
@@ -557,18 +557,18 @@
   "predicted": "RB-HR-01",
   "module": "HCM",
   "priority": "P1",
-  "confidence": 0.629022,
-  "needs_review": false
+  "confidence": 0.473672,
+  "needs_review": true
  },
  {
   "id": "EVAL-52",
   "expected": "RB-HR-01",
   "expected_module": "HCM",
   "expected_priority": "P3",
-  "predicted": "RB-MM-02",
-  "module": "MM",
-  "priority": "P2",
-  "confidence": 0.236342,
+  "predicted": "RB-SEC-01",
+  "module": "Security",
+  "priority": "P3",
+  "confidence": 0.410761,
   "needs_review": true
  },
  {
@@ -579,7 +579,7 @@
   "predicted": "RB-BC-03",
   "module": "BASIS",
   "priority": "P3",
-  "confidence": 0.379131,
+  "confidence": 0.347742,
   "needs_review": true
  },
  {
@@ -587,21 +587,21 @@
   "expected": "OOS",
   "expected_module": "Out of scope",
   "expected_priority": "P4",
-  "predicted": "RB-FI-02",
-  "module": "FI",
-  "priority": "P2",
-  "confidence": 0.363393,
-  "needs_review": true
+  "predicted": "OOS",
+  "module": "Out of scope",
+  "priority": "P4",
+  "confidence": 0.765816,
+  "needs_review": false
  },
  {
   "id": "EVAL-55",
   "expected": "OOS",
   "expected_module": "Out of scope",
   "expected_priority": "P4",
-  "predicted": "RB-BC-03",
-  "module": "BASIS",
-  "priority": "P3",
-  "confidence": 0.494039,
+  "predicted": "OOS",
+  "module": "Out of scope",
+  "priority": "P4",
+  "confidence": 0.563195,
   "needs_review": true
  },
  {
@@ -612,7 +612,7 @@
   "predicted": "RB-SEC-01",
   "module": "Security",
   "priority": "P3",
-  "confidence": 1.0,
+  "confidence": 0.816298,
   "needs_review": false
  },
  {
@@ -623,7 +623,7 @@
   "predicted": "OOS",
   "module": "Out of scope",
   "priority": "P4",
-  "confidence": 1.0,
+  "confidence": 0.848711,
   "needs_review": false
  },
  {
@@ -634,8 +634,8 @@
   "predicted": "OOS",
   "module": "Out of scope",
   "priority": "P4",
-  "confidence": 0.598937,
-  "needs_review": true
+  "confidence": 0.95274,
+  "needs_review": false
  },
  {
   "id": "EVAL-59",
