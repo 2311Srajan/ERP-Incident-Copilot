@@ -222,8 +222,16 @@ def main():
     for i, text in enumerate(OUT_OF_SCOPE):
         add(text, f"OOS-{i + 1}", "OOS", "Out of scope", "P4")
 
+    # Plain-language wordings of the same problems, written without reading the held-out sets.
+    paraphrases = json.loads((ROOT / "data/paraphrases.json").read_text())
+    for rb, texts in paraphrases.items():
+        module, priority = (runbooks[rb]["module"], runbooks[rb]["default_priority"]) if rb in runbooks \
+            else ("Out of scope", "P4")
+        for i, text in enumerate(texts):
+            add(text, f"{rb}-P{i + 1}", rb, module, priority)
+
     (ROOT / "data/tickets_train.json").write_text(json.dumps(tickets, indent=1, ensure_ascii=False) + "\n")
-    print(f"{len(tickets)} tickets ({len(OUT_OF_SCOPE)} out of scope)")
+    print(f"{len(tickets)} tickets ({sum(t["runbook"] == "OOS" for t in tickets)} out of scope)")
 
 
 if __name__ == "__main__":

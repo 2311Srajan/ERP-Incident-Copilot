@@ -2,7 +2,7 @@
  "weights": {"unigram": 1.0, "bigram": 0.6, "strong": 2.0},
  "k": 7,
  "strength_ref": 0.45,
- "threshold": 0.6,
+ "threshold": 0.7,
  "stopwords": ["a","an","the","is","are","was","were","be","been","to","of","in","on","for","and","or","it","its","this","that","with","at","by","as","i","we","my","our","you","your","me","us","they","please","pls","plz","hi","hello","team","dear","sir","madam","kindly","thanks","thank","regards","have","has","had","do","does","did","can","could","will","would","am","from","when","while","but","so","if","then","there","again","also","hai","ho","ka","ki","ke","ko","se","kya","aa","raha","rahi","rahe","gaya","gayi","hua","hui","wala","wali","mein","bhi","toh","ye","yeh","wo","woh","par","pe","kar","karo","karna","kuch","bol","sap"],
  "synonyms": {
   "purchase order":"po", "goods receipt":"gr", "goods issue":"gi", "grn":"gr", "supplier":"vendor", "suppliers":"vendor", "vendors":"vendor",
