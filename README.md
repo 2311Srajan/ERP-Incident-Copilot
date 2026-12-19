@@ -168,14 +168,13 @@ python -m rpa.bot
 
 [orchestrate/](orchestrate/) packages the engine for IBM watsonx Orchestrate: two read-only Python tools (`triage_ticket`, `get_runbook`) and a [native agent](orchestrate/agents/sap_ticket_agent.yaml) that must say when a suggestion is uncertain.
 
-CI loads the tools and the agent spec with IBM's Agent Development Kit (2.20.0) and runs the tools locally. **It has not been deployed to an Orchestrate instance yet**, so the agent's conversations are untested. To deploy it to your own:
+CI loads the tools and the agent spec with IBM's Agent Development Kit (2.20.0) and runs the tools locally. **It has not been deployed to an Orchestrate instance yet**, so the agent's conversations are untested. To deploy it to your own instance and ask it one test question:
 
 ```bash
-pip install ibm-watsonx-orchestrate==2.20.0
-orchestrate env add -n trial -u <your instance URL>
-orchestrate env activate trial
 ./orchestrate/deploy.sh
 ```
+
+It installs the kit in its own folder, then asks for your service instance URL and API key (the key is typed hidden and is not saved in this repository).
 
 ## Run it
 
